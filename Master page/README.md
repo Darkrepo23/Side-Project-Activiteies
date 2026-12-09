@@ -40,14 +40,13 @@
 ## 🧱 Project structure
 
 ```text
-Visual Studio 2010\
-├── Projects\WebSite1\                 ← Solution folder / Git repository
-│   ├── WebSite1.sln
-│   ├── WebSite1.suo
-│   ├── script.sql                     ← Creates asp_website + table (run once per laptop)
-│   └── README.md                      ← this file
+Master page\                           ← Solution folder / Git repository
+├── WebSite1.sln
+├── WebSite1.suo
+├── script.sql                         ← Creates asp_website + table (run once per laptop)
+├── README.md                          ← this file
 │
-└── WebSites\WebSite1\                 ← Actual website content
+└── WebSite1\                          ← Website content (inside the project)
     ├── Site.master                    ← Shared layout + the only server-side form
     ├── Site.master.vb                 ← Master page code-behind
     ├── Default.aspx                   ← Content page: form + GridView
@@ -62,7 +61,7 @@ Visual Studio 2010\
         └── Connection.vb              ← SQL Server connection helper
 ```
 
-> 💡 The `.sln` is a pointer: Visual Studio opens the site from `WebSites\WebSite1`, not from the solution folder. Files in `App_Code` are compiled automatically by a Web Site project.
+> 💡 Everything is inside this one folder. `WebSite1.sln` opens `WebSite1\` with a relative path, so you can copy the whole `Master page` folder to another laptop and it still opens. Files in `App_Code` are compiled automatically by a Web Site project.
 
 ---
 
@@ -230,11 +229,12 @@ Client-side `oninput` filters also strip non-letters from name fields and non-di
 
 ## ▶️ Running locally
 
-1. Open `WebSite1.sln` in **Visual Studio 2010**.
-2. Run `script.sql` once in SQL Server Management Studio to create `asp_website` and its table.
-3. Make sure a SQL Server / SQL Express / LocalDB instance is running — the connection is detected automatically.
-4. Press **F5** (or **Ctrl+F5** without debugging).
-5. The site opens on the ASP.NET Development Server at `http://localhost:52632/WebSite1/`.
+1. Copy the whole `Master page` folder to the other laptop — the solution and the website are both inside it.
+2. Open `WebSite1.sln` in **Visual Studio 2010**.
+3. Run `script.sql` once in SQL Server Management Studio to create `asp_website` and its table.
+4. Make sure a SQL Server / SQL Express / LocalDB instance is running — the connection is detected automatically.
+5. Press **F5** (or **Ctrl+F5** without debugging).
+6. The site opens on the ASP.NET Development Server at `http://localhost:52632/WebSite1/`.
 
 If a CSS change doesn't appear, press **Ctrl+F5** in the browser to bypass the cache.
 
