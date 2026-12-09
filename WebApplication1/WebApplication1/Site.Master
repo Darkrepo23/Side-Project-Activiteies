@@ -1,0 +1,98 @@
+﻿<%@ Master Language="VB" AutoEventWireup="false" CodeBehind="Site.master.vb" Inherits="WebApplication1.Site" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Datamex College of Saint Adeline</title>
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/Content/bootstrap-icons.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/Styles/Main.css?v=6" rel="stylesheet" type="text/css" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <form id="form1" runat="server" class="d-flex flex-column flex-grow-1">
+
+        <!-- Top information strip -->
+        <div class="bg-dm-green-light text-white-50 small py-1 d-none d-lg-block">
+            <div class="container d-flex justify-content-between align-items-center">
+                <span>
+                    <i class="bi bi-geo-alt-fill text-dm-cream me-1"></i>
+                    Fairview &middot; Valenzuela &middot; Caloocan &middot; Meycauayan
+                </span>
+                <span>
+                    <i class="bi bi-telephone-fill text-dm-cream me-1"></i>(02) 8921-8350
+                    <span class="mx-2">|</span>
+                    <i class="bi bi-facebook text-dm-cream me-1"></i>datamexcollegeofstadeline
+                </span>
+            </div>
+        </div>
+
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-dark navbar-glass shadow-sm sticky-top">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center gap-2 py-2" href="~/Default.aspx" runat="server">
+                    <i class="bi bi-mortarboard-fill text-dm-cream fs-2"></i>
+                    <span class="lh-1">
+                        <span class="d-block fw-bold text-white brand-name">DATAMEX</span>
+                        <span class="d-block text-dm-cream brand-sub">College of Saint Adeline</span>
+                    </span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                    aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+                        <li class="nav-item">
+                            <a id="HomeNav" class="nav-link" href="~/Default.aspx" runat="server">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a id="AboutNav" class="nav-link" href="~/About.aspx" runat="server">About</a>
+                        </li>
+                        <li class="nav-item">
+                            <a id="ServicesNav" class="nav-link" href="~/Services.aspx" runat="server">Programs</a>
+                        </li>
+                        <li class="nav-item">
+                            <a id="ContactNav" class="nav-link" href="~/Contact.aspx" runat="server">Contact</a>
+                        </li>
+                        <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                            <a class="btn btn-light text-dm-maroon btn-sm px-3 fw-semibold" href="~/Contact.aspx" runat="server">
+                                Apply Now
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <main class="flex-grow-1">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server">
+            </asp:ContentPlaceHolder>
+        </main>
+
+        <!-- Compact footer -->
+        <footer class="bg-dm-green text-white py-2 mt-auto small">
+            <div class="container d-flex flex-wrap align-items-center justify-content-center justify-content-lg-between gap-2">
+                <span>
+                    <i class="bi bi-mortarboard-fill text-dm-cream me-1"></i>
+                    <strong>Datamex College of Saint Adeline</strong>
+                </span>
+                <nav class="d-none d-lg-flex flex-wrap justify-content-center gap-3">
+                    <a class="link-light link-underline-opacity-0 link-underline-opacity-100-hover" href="~/Default.aspx" runat="server">Home</a>
+                    <a class="link-light link-underline-opacity-0 link-underline-opacity-100-hover" href="~/About.aspx" runat="server">About</a>
+                    <a class="link-light link-underline-opacity-0 link-underline-opacity-100-hover" href="~/Services.aspx" runat="server">Programs</a>
+                    <a class="link-light link-underline-opacity-0 link-underline-opacity-100-hover" href="~/Contact.aspx" runat="server">Contact</a>
+                </nav>
+                <span class="text-dm-cream">&copy; <%= DateTime.Now.Year %> Datamex College of Saint Adeline</span>
+            </div>
+        </footer>
+    </form>
+
+    <script src="<%= ResolveUrl("~/Scripts/bootstrap.bundle.min.js") %>"></script>
+    <asp:ContentPlaceHolder ID="ScriptsContent" runat="server">
+    </asp:ContentPlaceHolder>
+</body>
+</html>

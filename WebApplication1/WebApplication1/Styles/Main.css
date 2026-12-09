@@ -1,0 +1,317 @@
+/* =========================================================
+   Datamex College of Saint Adeline
+   Theme tokens: maroon primary, white secondary.
+   Bootstrap 5 handles layout, components and component
+   animations (carousel, collapse, accordion, modal, alert).
+   The keyframes below add the moving gradient-blur aurora,
+   glassmorphism and gentle hover motion.
+   ========================================================= */
+
+:root {
+    --dm-green: #85120E;
+    --dm-green-dark: #6d0e0b;
+    --dm-green-light: #6d0e0b;
+    --dm-maroon: #85120E;
+    --dm-maroon-dark: #6d0e0b;
+    --dm-cream: #FFFFFF;
+}
+
+html {
+    scroll-padding-top: 5rem;
+    background-color: #ffffff;
+}
+
+body {
+    background-color: transparent;
+    color: #33201e;
+}
+
+/* Moving gradient-blur aurora behind the whole site */
+body::before {
+    content: "";
+    position: fixed;
+    inset: -15%;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(closest-side at 20% 25%, rgba(133, 18, 14, .18), transparent 100%),
+        radial-gradient(closest-side at 80% 20%, rgba(160, 24, 19, .15), transparent 100%),
+        radial-gradient(closest-side at 60% 85%, rgba(109, 14, 11, .12), transparent 100%);
+    filter: blur(45px);
+    animation: auroraDrift 26s ease-in-out infinite alternate;
+}
+
+/* Positioned so it paints above the fixed aurora (DOM order), but with
+   z-index:auto so it does NOT create a stacking context. That keeps
+   Bootstrap's modal + backdrop in the root stacking context, where the
+   dialog (1055) correctly sits above the backdrop (1050). */
+#form1 {
+    position: relative;
+    z-index: auto;
+}
+
+@keyframes auroraDrift {
+    0%   { transform: translate3d(-3%, -2%, 0) scale(1.02) rotate(0deg); }
+    50%  { transform: translate3d(3%, 2%, 0) scale(1.10) rotate(4deg); }
+    100% { transform: translate3d(-1%, 4%, 0) scale(1.05) rotate(-3deg); }
+}
+
+/* Theme colour helpers */
+.bg-dm-green { background-color: var(--dm-green) !important; }
+.bg-dm-green-light { background-color: var(--dm-green-light) !important; }
+.bg-dm-maroon { background-color: var(--dm-maroon) !important; }
+.bg-dm-cream { background-color: var(--dm-cream) !important; }
+.text-dm-green { color: var(--dm-green) !important; }
+.text-dm-maroon { color: var(--dm-maroon) !important; }
+.text-dm-cream { color: var(--dm-cream) !important; }
+
+.btn-dm-green {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--dm-green);
+    --bs-btn-border-color: var(--dm-green);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--dm-green-dark);
+    --bs-btn-hover-border-color: var(--dm-green-dark);
+    --bs-btn-focus-shadow-rgb: 36, 91, 45;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: var(--dm-green-dark);
+    --bs-btn-active-border-color: var(--dm-green-dark);
+}
+
+.btn-dm-maroon {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--dm-maroon);
+    --bs-btn-border-color: var(--dm-maroon);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--dm-maroon-dark);
+    --bs-btn-hover-border-color: var(--dm-maroon-dark);
+    --bs-btn-focus-shadow-rgb: 133, 18, 14;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: var(--dm-maroon-dark);
+    --bs-btn-active-border-color: var(--dm-maroon-dark);
+}
+
+.btn-outline-dm-green {
+    --bs-btn-color: var(--dm-green);
+    --bs-btn-border-color: var(--dm-green);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--dm-green);
+    --bs-btn-hover-border-color: var(--dm-green);
+    --bs-btn-focus-shadow-rgb: 36, 91, 45;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: var(--dm-green);
+    --bs-btn-active-border-color: var(--dm-green);
+}
+
+.link-dm-green {
+    color: var(--dm-green);
+    text-decoration: none;
+}
+
+.link-dm-green:hover {
+    color: var(--dm-maroon);
+    text-decoration: underline;
+}
+
+/* Academic typography helpers */
+.font-serif {
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.brand-name {
+    letter-spacing: .14em;
+    font-size: 1.05rem;
+}
+
+.brand-sub {
+    font-size: .72rem;
+    letter-spacing: .03em;
+}
+
+/* Animated maroon hero with floating blurred orbs */
+.hero-gradient {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(120deg, #5c0b08 0%, #85120E 35%, #A01813 60%, #6d0e0b 100%);
+    background-size: 260% 260%;
+    animation: heroShift 16s ease infinite;
+}
+
+.hero-gradient > .container,
+.hero-gradient > .container-fluid {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-gradient::before,
+.hero-gradient::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(55px);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.hero-gradient::before {
+    width: 24rem;
+    height: 24rem;
+    top: -7rem;
+    right: -5rem;
+    background: radial-gradient(circle, rgba(255, 255, 255, .38), rgba(255, 255, 255, 0) 70%);
+    animation: floatBlobOne 15s ease-in-out infinite;
+}
+
+.hero-gradient::after {
+    width: 20rem;
+    height: 20rem;
+    bottom: -8rem;
+    left: -4rem;
+    background: radial-gradient(circle, rgba(255, 170, 160, .38), rgba(255, 255, 255, 0) 70%);
+    animation: floatBlobTwo 19s ease-in-out infinite;
+}
+
+@keyframes heroShift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes floatBlobOne {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50%      { transform: translate(-30px, 35px) scale(1.10); }
+}
+
+@keyframes floatBlobTwo {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50%      { transform: translate(35px, -25px) scale(1.08); }
+}
+
+/* Glassmorphism */
+.navbar-glass {
+    background-color: rgba(109, 14, 11, .86) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    backdrop-filter: blur(16px) saturate(160%);
+    border-bottom: 1px solid rgba(255, 255, 255, .16);
+}
+
+.card {
+    background-color: rgba(255, 255, 255, .78);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    backdrop-filter: blur(14px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, .78) !important;
+    box-shadow: 0 10px 30px rgba(109, 14, 11, .10);
+    transition: transform .35s ease, box-shadow .35s ease, background-color .35s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    background-color: rgba(255, 255, 255, .90);
+    box-shadow: 0 18px 44px rgba(109, 14, 11, .18);
+}
+
+.accordion-item {
+    background-color: rgba(255, 255, 255, .60);
+    -webkit-backdrop-filter: blur(12px) saturate(150%);
+    backdrop-filter: blur(12px) saturate(150%);
+    border: 1px solid rgba(133, 18, 14, .16);
+}
+
+.accordion-button {
+    background-color: transparent;
+}
+
+.accordion-button:not(.collapsed) {
+    background-color: rgba(133, 18, 14, .08);
+    color: var(--dm-maroon);
+    box-shadow: none;
+}
+
+.accordion-button:focus {
+    box-shadow: 0 0 0 .25rem rgba(133, 18, 14, .15);
+}
+
+/* Frosted panel for dark maroon surfaces */
+.glass-panel {
+    background: rgba(255, 255, 255, .16);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(18px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, .35);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, .18);
+}
+
+/* Gentle lift for buttons */
+.btn {
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(109, 14, 11, .18);
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+    body::before,
+    .hero-gradient,
+    .hero-gradient::before,
+    .hero-gradient::after,
+    .card,
+    .btn {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Keep the number badges in the "why" cards tidy */
+.step-number {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 2.25rem;
+    line-height: 1;
+    color: var(--dm-maroon);
+}
+
+/* =========================================================
+   Legacy Account pages (Login / Register / Change Password)
+   keep the old ASP.NET classes readable without Site.css.
+   ========================================================= */
+fieldset {
+    border: 1px solid #dee2e6;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+legend {
+    float: none;
+    width: auto;
+    padding: 0 0.4rem;
+    font-size: 1.1rem;
+}
+
+.accountInfo {
+    max-width: 460px;
+    margin: 0 auto;
+}
+
+.textEntry,
+.passwordEntry {
+    display: block;
+    width: 100%;
+    padding: 0.375rem 0.75rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #212529;
+    background-color: #fff;
+    border: 1px solid #ced4da;
+    border-radius: 0.375rem;
+    margin-bottom: 0.5rem;
+}
+
+.failureNotification {
+    color: #dc3545;
+}
+
+.submitButton {
+    text-align: right;
+}
